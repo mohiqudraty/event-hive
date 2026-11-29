@@ -1,13 +1,14 @@
 import app from "./app";
 import { initDB } from "./config/db";
-import { env } from "./config/env";
+import config from "./config/env";
+
 
 
 const startServer = async () => {
   try {
    await initDB()
-    app.listen(env.PORT, () => {
-      console.log(`Server is running on port: ${env.PORT}`);
+    app.listen(config.PORT, () => {
+      console.log(`Server is running on port: ${config.PORT}`);
     });
   } catch (err) {
     console.error("DataBase Connection Failed!:", err);

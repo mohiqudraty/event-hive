@@ -1,8 +1,9 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
-import { env } from "../config/env.js";
+
 import { AppError } from "../utils/AppError.js";
 import type { JwtUserPayload, UserRole } from "../types/express.js";
+import config from "../config/env.js";
 
 export const auth = (...roles: UserRole[]): RequestHandler => {
   return (req, _res, next) => {
@@ -19,7 +20,7 @@ export const auth = (...roles: UserRole[]): RequestHandler => {
     }
 
     try {
-      const decoded = jwt.verify(token, env.JWT_SECRET) as JwtUserPayload;
+      const decoded = jwt.verify(token, config.JWT_SECRET) as JwtUserPayload;
       req.user = { id: decoded.id, role: decoded.role };
     } catch {
       throw new AppError(401, "Invalid or expired token");

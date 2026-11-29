@@ -52,7 +52,7 @@ export interface CreateEventInput {
 };
 
  const getEventByIdFromDB = async (id: number) => {
-  // 1. Fetch event
+  // get event
   const eventResult = await pool.query("SELECT * FROM events WHERE id = $1", [
     id,
   ]);
@@ -62,7 +62,7 @@ export interface CreateEventInput {
     throw new AppError(404, "Event not found");
   }
 
-  // 2. Fetch organizer (easy 2-query approach allowed by spec)
+  //  get organizer 
   const userResult = await pool.query(
     "SELECT id, name, email FROM users WHERE id = $1",
     [event.organizer_id],
@@ -179,7 +179,7 @@ const deleteEventFromDB = async (id: number, userId: number) => {
     throw new AppError(400, "Cannot delete event with confirmed bookings");
   }
 
-  // 4. Delete event (cancelled bookings cascade-delete automatically)
+  // 4. Delete event 
   await pool.query("DELETE FROM events WHERE id = $1", [id]);
 };
 

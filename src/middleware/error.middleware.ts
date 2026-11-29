@@ -1,23 +1,33 @@
 import type { ErrorRequestHandler } from "express";
 import { AppError } from "../utils/AppError";
 
-
 export const errorHandler: ErrorRequestHandler = (err, _req, res, _next) => {
+
   if (err instanceof AppError) {
-    res.status(err.statusCode).json({
+    return res.status(err.statusCode).json({
       success: false,
       message: err.message,
-      ...(err.errors ? { errors: err.errors } : {}),
+      ...(err.errors && { errors: err.errors }),
     });
-    return;
   }
 
-  // invalid JSON body
+//  invalid jason body 
   if (err.type === "entity.parse.failed") {
-    res.status(400).json({ success: false, message: "Invalid JSON body" });
-    return;
+    return res
+      .status(400)
+      .json({ success: false, message: "Invalid JSON body" });
   }
 
+  // error handle for uniqe data like email 
+  if (err.code === "23505") {
+    return res
+      .status(409)
+      .json({ success: false, message: "Resource already exists" });
+  }
+
+  // server error 
   console.error(err);
-  res.status(500).json({ success: false, message: "Internal Server Error" });
+  return res
+    .status(500)
+    .json({ success: false, message: "Internal Server Error" });
 };

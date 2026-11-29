@@ -1,5 +1,5 @@
 import { pool } from "../../config/db";
-import { env } from "../../config/env";
+import config from "../../config/env";
 import type { UserRole } from "../../types/express";
 import { AppError } from "../../utils/AppError";
 import bcrypt from "bcrypt"
@@ -64,8 +64,8 @@ const userLoginIntoDB = async ({ email, password }: LoginInput) => {
   }
 
   // 3. Sign JWT with { id, role }
-  const token = jwt.sign({ id: user.id, role: user.role }, env.JWT_SECRET, {
-    expiresIn: env.JWT_EXPIRES_IN as NonNullable<SignOptions["expiresIn"]>,
+  const token = jwt.sign({ id: user.id, role: user.role }, config.JWT_SECRET, {
+    expiresIn: config.JWT_EXPIRES_IN as NonNullable<SignOptions["expiresIn"]>,
   });
 
   // 4. Return exact login response shape (no password, no timestamps)
