@@ -1,6 +1,8 @@
 
 import cors from "cors";
 import express, { type Request, type Response } from 'express';
+import { errorHandler } from "./middleware/error.middleware";
+import { authRoute } from "./modules/auth/auth.route";
 
 const app = express();
 
@@ -12,7 +14,7 @@ app.get("/", (_req: Request, res: Response) => {
 });
 
 // auth Routes------------
-// app.use("/api/v1/auth", authRoutes);
+app.use("/api/v1/auth", authRoute);
 // event routes-----------
 // app.use("/api/v1/events", eventRoutes);
 // booking routes---------
@@ -22,5 +24,5 @@ app.get("/", (_req: Request, res: Response) => {
 app.use((_req: Request, res: Response) => {
   res.status(404).json({ success: false, message: "Route not found" });
 });
-
+app.use(errorHandler);
 export default app;
