@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { AppError, type ErrorDetail } from "../../utils/AppError";
-import { authSevice } from "./auth.service";
+import { authService } from "./auth.service";
 import type { UserRole } from "../../types/express";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -32,7 +32,7 @@ const userSignup = async (req: Request, res: Response) => {
     throw new AppError(400, "Validation Error", errors);
   }
 
-  const user = await authSevice.userSignupIntoDB({
+  const user = await authService.userSignupIntoDB({
     name: name.trim(),
     email: email.trim(),
     password,
@@ -61,7 +61,10 @@ const userLogin = async (req: Request, res: Response) => {
     throw new AppError(400, "Validation Error", errors);
   }
 
-  const data = await authSevice.userLoginIntoDB({ email: email.trim(), password });
+  const data = await authService.userLoginIntoDB({
+    email: email.trim(),
+    password,
+  });
 
   res.status(200).json({
     success: true,

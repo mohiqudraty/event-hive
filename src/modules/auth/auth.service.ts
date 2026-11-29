@@ -82,7 +82,7 @@ const userLoginIntoDB = async ({ email, password }: LoginInput) => {
 
 
 
-export const authSevice = {
+export const authService = {
   userSignupIntoDB,
   userLoginIntoDB,
 };

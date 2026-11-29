@@ -1,6 +1,6 @@
 import type { Request, Response } from "express";
 import { AppError, type ErrorDetail } from "../../utils/AppError";
-import { bookingService } from "./booking,service";
+import { bookingService } from "./booking.service";
 import { parseId } from "../../utils/parseId";
 
 

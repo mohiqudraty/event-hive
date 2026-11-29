@@ -1,4 +1,4 @@
-import { AppError } from "./AppError.js";
+import { AppError } from "./AppError";
 
 export const parseId = (value: unknown): number => {
   if (typeof value !== "string" || !/^\d+$/.test(value) || Number(value) <= 0) {

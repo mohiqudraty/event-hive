@@ -26,7 +26,7 @@ export const auth = (...roles: UserRole[]): RequestHandler => {
     }
 
     if (roles.length > 0 && !roles.includes(req.user.role)) {
-      throw new AppError(403, "Forbidden: Decline permissions");
+      throw new AppError(403, "Forbidden: Insufficient permissions");
     }
 
     next();

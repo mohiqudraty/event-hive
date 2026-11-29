@@ -2,9 +2,9 @@ import { Router } from "express";
 import { authController } from "./auth.controller";
 const router = Router();
 
-// /api/1v / auth / signup;
+// /api / v1 / auth / signup;
 router.post("/signup", authController.userSignup);
-// /api/1v / auth / login;
+// /api / v1 / auth / login;
 router.post("/login",authController.userLogin);
 
 export const  authRoute = router;
