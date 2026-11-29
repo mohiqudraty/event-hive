@@ -11,7 +11,7 @@ const createBookingIntoDB = async (
   try {
     await client.query("BEGIN");
 
-    // 1. Find event (lock row during transaction) -> 404
+    //  Find event 
     const eventRes = await client.query(
       "SELECT * FROM events WHERE id = $1 FOR UPDATE",
       [eventId],
@@ -21,7 +21,7 @@ const createBookingIntoDB = async (
       throw new AppError(404, "Event not found");
     }
 
-    // 2. Organizer cannot book their own event -> 403
+    //  Organizer cannot book their own event -> 403
     if (event.organizer_id === attendeeId) {
       throw new AppError(
         403,
@@ -29,7 +29,7 @@ const createBookingIntoDB = async (
       );
     }
 
-    // 3. Event date already passed -> 400
+    //  Event date already passed -> 400
     if (new Date(event.date) <= new Date()) {
       throw new AppError(
         400,
@@ -37,12 +37,12 @@ const createBookingIntoDB = async (
       );
     }
 
-    // 4. Seat check -> 400
+    //  Seat check -> 400
     if (event.available_seats < ticketsBooked) {
       throw new AppError(400, "Insufficient available seats for this event");
     }
 
-    // 5. Calculate total price & update seats + insert booking
+    //  Calculate total price & update seats + insert booking
     const totalPrice = (Number(event.price) * ticketsBooked).toFixed(2);
 
     await client.query(

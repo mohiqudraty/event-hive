@@ -1,37 +1,12 @@
 import type { Request, Response } from "express";
-import { AppError, type ErrorDetail } from "../../utils/AppError";
-import { bookingService } from "./booking.service";
+import { AppError } from "../../utils/AppError";
 import { parseId } from "../../utils/parseId";
+import { bookingService } from "./booking.service";
 
-
- const bookTickets = async (req: Request, res: Response) => {
+const bookTickets = async (req: Request, res: Response) => {
   if (!req.user) throw new AppError(401, "Unauthorized");
 
-  const { event_id, tickets_booked } = req.body ?? {};
-  const errors: ErrorDetail[] = [];
-
-  if (
-    typeof event_id !== "number" ||
-    !Number.isInteger(event_id) ||
-    event_id <= 0
-  ) {
-    errors.push({
-      field: "event_id",
-      message: "event_id must be a positive integer",
-    });
-  }
-  if (
-    typeof tickets_booked !== "number" ||
-    !Number.isInteger(tickets_booked) ||
-    tickets_booked < 1
-  ) {
-    errors.push({ field: "tickets_booked", message: "Must be at least 1" });
-  }
-
-  if (errors.length > 0) {
-    throw new AppError(400, "Validation Error", errors);
-  }
-
+  const { event_id, tickets_booked } = req.body;
   const booking = await bookingService.createBookingIntoDB(
     req.user.id,
     event_id,
@@ -45,7 +20,7 @@ import { parseId } from "../../utils/parseId";
   });
 };
 
- const getUserBookings = async (req: Request, res: Response) => {
+const getUserBookings = async (req: Request, res: Response) => {
   if (!req.user) throw new AppError(401, "Unauthorized");
 
   const bookings = await bookingService.getUserBookingsFromDB(req.user.id);
@@ -57,7 +32,7 @@ import { parseId } from "../../utils/parseId";
   });
 };
 
- const cancelBooking = async (req: Request, res: Response) => {
+const cancelBooking = async (req: Request, res: Response) => {
   if (!req.user) throw new AppError(401, "Unauthorized");
 
   const id = parseId(req.params.id);
@@ -69,7 +44,6 @@ import { parseId } from "../../utils/parseId";
     data: booking,
   });
 };
-
 
 export const bookingController = {
   bookTickets,

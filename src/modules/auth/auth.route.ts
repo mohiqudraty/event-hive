@@ -1,10 +1,11 @@
 import { Router } from "express";
+import { validate } from "../../middleware/validate.middleware";
 import { authController } from "./auth.controller";
+import { loginSchema, signupSchema } from "./auth.validation";
+
 const router = Router();
 
-// /api / v1 / auth / signup;
-router.post("/signup", authController.userSignup);
-// /api / v1 / auth / login;
-router.post("/login",authController.userLogin);
+router.post("/signup", validate(signupSchema), authController.userSignup);
+router.post("/login", validate(loginSchema), authController.userLogin);
 
-export const  authRoute = router;
+export const authRoute = router;

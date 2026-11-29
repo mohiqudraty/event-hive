@@ -1,9 +1,9 @@
 import type { RequestHandler } from "express";
 import jwt from "jsonwebtoken";
+import type { JwtUserPayload, UserRole } from "../types/express";
+import { AppError } from "../utils/AppError";
+import config from "../config/env";
 
-import { AppError } from "../utils/AppError.js";
-import type { JwtUserPayload, UserRole } from "../types/express.js";
-import config from "../config/env.js";
 
 export const auth = (...roles: UserRole[]): RequestHandler => {
   return (req, _res, next) => {
