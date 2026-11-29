@@ -4,6 +4,7 @@ import express, { type Request, type Response } from 'express';
 import { errorHandler } from "./middleware/error.middleware";
 import { authRoute } from "./modules/auth/auth.route";
 import { eventRoute } from "./modules/event/event.route";
+import { bookingRoute } from "./modules/booking/booking.route";
 
 const app = express();
 
@@ -19,7 +20,7 @@ app.use("/api/v1/auth", authRoute);
 // event routes-----------
 app.use("/api/v1/events", eventRoute);
 // booking routes---------
-// app.use("/api/v1/bookings", bookingRoutes);
+app.use("/api/v1/bookings", bookingRoute);
 
 // 404 handler
 app.use((_req: Request, res: Response) => {
