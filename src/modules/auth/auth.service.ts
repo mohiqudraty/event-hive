@@ -6,12 +6,12 @@ import config from "../../config/env";
 import { AppError } from "../../utils/AppError";
 import type { loginSchema, signupSchema } from "./auth.validation";
 
-type TSignupInput = z.infer<typeof signupSchema>;
-type TLoginInput = z.infer<typeof loginSchema>;
+type TSignup = z.infer<typeof signupSchema>;
+type TLogin = z.infer<typeof loginSchema>;
 
 const SALT_ROUNDS = 10;
 
-const userSignupIntoDB = async ({ name, email, password, role }: TSignupInput) => {
+const userSignupIntoDB = async ({ name, email, password, role }: TSignup) => {
   const existing = await pool.query("SELECT id FROM users WHERE email = $1", [
     email,
   ]);
@@ -31,7 +31,7 @@ const userSignupIntoDB = async ({ name, email, password, role }: TSignupInput) =
   return result.rows[0];
 };
 
-const userLoginIntoDB = async ({ email, password }: TLoginInput) => {
+const userLoginIntoDB = async ({ email, password }: TLogin) => {
   const result = await pool.query(
     "SELECT id, name, email, password, role FROM users WHERE email = $1",
     [email],
