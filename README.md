@@ -12,8 +12,8 @@ EventHive is a modular backend REST API built with Express 5, TypeScript, and Po
 
 ## 🔗 Projects and Interview Video Links
 
-- **Live Deployment URL:** https://event-hive-sage.vercel.app/
-- **Interview Video:** `Coming Soon`
+- **Live Deployment:** [EventHive Live API (Vercel)](https://event-hive-sage.vercel.app/)
+- **Interview Video:** [Watch Technical Interview Video (YouTube)](https://youtu.be/fZF2ljty03s)
 
 ---
 
@@ -22,7 +22,7 @@ EventHive is a modular backend REST API built with Express 5, TypeScript, and Po
 - **Runtime:** Node.js (v24.x)
 - **Language:** TypeScript (`strict: true`)
 - **Framework:** Express 5
-- **Database:** PostgreSQL (`pg.Pool` with parameterized raw SQL, no ORM)
+- **Database:** PostgreSQL (`pg.Pool`)
 - **Authentication:** `jsonwebtoken` (JWT) + `bcrypt`
 - **Validation:** Zod
 
@@ -31,18 +31,21 @@ EventHive is a modular backend REST API built with Express 5, TypeScript, and Po
 ## ⚙️ Setup Instructions
 
 1. **Clone the repository**
+
    ```bash
    git clone https://github.com/mohiqudraty/event-hive
    cd event-hive
    ```
 
 2. **Install dependencies**
+
    ```bash
    npm install
    ```
 
-3. **Configure environment variables (`.env.example`)**
-   Create a `.env` file in the root directory based on `.env.example`:
+3. **Configure environment variables ([`.env.example`](.env.example))**
+   Create a `.env` file in the root directory based on [`.env.example`](.env.example):
+
    ```env
    PORT=5000
    DATABASE_URL=postgresql://<user>:<password>@<host>/<database>?sslmode=require
@@ -51,6 +54,7 @@ EventHive is a modular backend REST API built with Express 5, TypeScript, and Po
    ```
 
 4. **Run the server**
+
    ```bash
    # Development
    npm run dev
@@ -64,10 +68,12 @@ EventHive is a modular backend REST API built with Express 5, TypeScript, and Po
 
 ## 🌐 API Documentation (`/api/v1`)
 
-### 1. Authentication APIs *(2 Public APIs)*
+### 1. Authentication APIs _(2 Public APIs)_
 
 #### `POST /api/v1/auth/signup` — **Public**
+
 Register a new account as `organizer` or `attendee`.
+
 > **Note:** If `role` is omitted, the user is automatically registered as `attendee`.
 
 ```json
@@ -80,6 +86,7 @@ Register a new account as `organizer` or `attendee`.
 ```
 
 #### `POST /api/v1/auth/login` — **Public**
+
 Log in with email and password to receive a JWT token.
 
 ```json
@@ -91,16 +98,19 @@ Log in with email and password to receive a JWT token.
 
 ---
 
-### 2. Events APIs *(2 Public, 3 Protected)*
+### 2. Events APIs _(2 Public, 3 Protected)_
 
 #### `GET /api/v1/events` — **Public**
+
 Get all events (newest first). Supports optional search on title or description:
 `GET /api/v1/events?search=TypeScript`
 
 #### `GET /api/v1/events/:id` — **Public**
+
 Get a single event by ID (pass `id` in URL params), including organizer details.
 
 #### `POST /api/v1/events` — **Protected (`organizer` only)**
+
 Create a new event (`available_seats` starts equal to `total_seats`).
 
 ```json
@@ -111,11 +121,12 @@ Create a new event (`available_seats` starts equal to `total_seats`).
   "date": "2026-12-10T10:00:00.000Z",
   "location": "Dhaka Tech Hub",
   "total_seats": 50,
-  "price": 1500.00
+  "price": 1500.0
 }
 ```
 
 #### `PATCH /api/v1/events/:id` — **Protected (`organizer` owner only)**
+
 Update one or more fields of your own event (pass `id` in URL params and fields to update in the JSON body). Recalculates `available_seats` if `total_seats` changes.
 
 ```json
@@ -126,13 +137,15 @@ Update one or more fields of your own event (pass `id` in URL params and fields 
 ```
 
 #### `DELETE /api/v1/events/:id` — **Protected (`organizer` owner only)**
+
 Delete your own event by passing `id` in URL params (blocked with `400` if confirmed bookings exist).
 
 ---
 
-### 3. Bookings APIs *(3 Protected APIs)*
+### 3. Bookings APIs _(3 Protected APIs)_
 
 #### `POST /api/v1/bookings` — **Protected (`attendee` or `organizer`)**
+
 Book tickets for an event (organizers cannot book their own events).
 
 ```json
@@ -143,14 +156,17 @@ Book tickets for an event (organizers cannot book their own events).
 ```
 
 #### `GET /api/v1/bookings` — **Protected (Authenticated user)**
+
 Get the logged-in user's own booking history (newest first).
 
 #### `PATCH /api/v1/bookings/:id/cancel` — **Protected (Booking owner)**
+
 Cancel your own booking by passing the booking `id` in URL params (restores `available_seats`).
 
 ---
 
 ### 🔐 Common Rules for Protected Routes
+
 - All **Protected** endpoints require the JWT token from login in the `Authorization` header:
   - `Authorization: Bearer <JWT_TOKEN>` **or** `Authorization: <JWT_TOKEN>`
 - For **`PATCH`** routes, send the fields you want to update in the JSON request body.
